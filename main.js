@@ -1,71 +1,107 @@
 // Основной JavaScript файл для SIGN3D
 
-// Данные об услугах
+// Данные об услугах с расширенной информацией
 const servicesData = {
     modeling: {
         title: "3D Моделирование",
-        description: "Создаем точные модели для игр, промышленности и искусства с использованием передовых технологий",
+        subtitle: "Создаем будущее по вашим чертежам",
+        description: "Профессиональное 3D моделирование для любых задач: от игровых персонажей до промышленных прототипов. Используем передовые технологии и программное обеспечение для создания точных, детализированных моделей.",
+        icon: "🎨",
         features: [
             "Профессиональное моделирование в Blender, Maya, 3ds Max",
             "Создание персонажей, окружения и технических моделей",
             "Оптимизация для игр и рендеринга",
             "Текстурирование и UV-развертка",
             "Анимация и риггинг персонажей",
-            "Экспорт в различные форматы (FBX, OBJ, STL)"
+            "Экспорт в различные форматы (FBX, OBJ, STL)",
+            "Подготовка для 3D печати",
+            "Создание технических чертежей"
         ],
-        technologies: ["Blender", "Maya", "3ds Max", "ZBrush", "Substance Painter"],
+        technologies: ["Blender", "Maya", "3ds Max", "ZBrush", "Substance Painter", "Fusion 360"],
         pricing: "От 5000₽ за простую модель",
         timeline: "1-7 дней в зависимости от сложности",
         examples: [
-            "Игровые персонажи и NPC",
-            "Промышленные прототипы",
-            "Архитектурные визуализации",
-            "Медицинские модели",
-            "Художественные скульптуры"
+            "🎮 Игровые персонажи и NPC",
+            "🏭 Промышленные прототипы",
+            "🏗️ Архитектурные визуализации",
+            "🏥 Медицинские модели",
+            "🎭 Художественные скульптуры",
+            "🚗 Автомобильные детали",
+            "🤖 Роботы и механизмы"
+        ],
+        benefits: [
+            "Быстрое прототипирование",
+            "Высокая точность детализации",
+            "Готовность к производству",
+            "Техническая поддержка"
         ]
     },
     printing: {
         title: "3D Печать",
-        description: "Высококачественная печать с использованием современных материалов и технологий",
+        subtitle: "Материализуем ваши идеи",
+        description: "Высококачественная 3D печать с использованием современных материалов и технологий. От быстрого прототипирования до серийного производства - мы воплощаем ваши проекты в реальность.",
+        icon: "🖨️",
         features: [
             "FDM печать на профессиональных принтерах",
             "SLA печать для высокоточной детализации",
             "Широкий выбор материалов (PLA, ABS, PETG, TPU)",
             "Постобработка и финишинг",
             "Контроль качества на каждом этапе",
-            "Упаковка и доставка"
+            "Упаковка и доставка",
+            "Покраска и текстурирование",
+            "Сборка сложных конструкций"
         ],
-        technologies: ["FDM", "SLA", "PLA", "ABS", "PETG", "TPU", "Resin"],
+        technologies: ["FDM", "SLA", "PLA", "ABS", "PETG", "TPU", "Resin", "Carbon Fiber"],
         pricing: "От 100₽ за грамм материала + работа",
         timeline: "1-3 дня в зависимости от размера",
         examples: [
-            "Прототипы и макеты",
-            "Детали для механизмов",
-            "Архитектурные модели",
-            "Художественные изделия",
-            "Функциональные прототипы"
+            "🔧 Прототипы и макеты",
+            "⚙️ Детали для механизмов",
+            "🏛️ Архитектурные модели",
+            "🎨 Художественные изделия",
+            "🚀 Функциональные прототипы",
+            "🏠 Интерьерные элементы",
+            "🎯 Точные копии"
+        ],
+        benefits: [
+            "Быстрое изготовление",
+            "Высокое качество",
+            "Разнообразие материалов",
+            "Постобработка включена"
         ]
     },
     consulting: {
         title: "Консультации",
-        description: "Поможем выбрать лучшие решения для ваших 3D-проектов и оптимизируем процесс",
+        subtitle: "Экспертный совет для ваших проектов",
+        description: "Поможем выбрать лучшие решения для ваших 3D-проектов и оптимизируем весь процесс от идеи до готового изделия. Наши эксперты поделятся знаниями и опытом.",
+        icon: "💡",
         features: [
             "Анализ требований и техническое задание",
             "Выбор оптимальных технологий и материалов",
             "Планирование проекта и временные рамки",
             "Оптимизация дизайна для производства",
             "Консультации по постобработке",
-            "Поддержка на всех этапах проекта"
+            "Поддержка на всех этапах проекта",
+            "Обучение технологиям 3D",
+            "Аудит существующих проектов"
         ],
-        technologies: ["3D моделирование", "3D печать", "Материаловедение", "Проектирование"],
+        technologies: ["3D моделирование", "3D печать", "Материаловедение", "Проектирование", "Производство"],
         pricing: "От 2000₽ за час консультации",
         timeline: "Гибкий график",
         examples: [
-            "Техническое консультирование",
-            "Выбор материалов",
-            "Оптимизация дизайна",
-            "Планирование производства",
-            "Обучение технологиям"
+            "📋 Техническое консультирование",
+            "🔍 Выбор материалов",
+            "⚡ Оптимизация дизайна",
+            "📅 Планирование производства",
+            "🎓 Обучение технологиям",
+            "🔧 Техническая поддержка",
+            "📊 Анализ проектов"
+        ],
+        benefits: [
+            "Экспертные знания",
+            "Экономия времени",
+            "Оптимизация затрат",
+            "Долгосрочная поддержка"
         ]
     }
 };
@@ -82,77 +118,116 @@ function toggleServiceDetails(serviceType) {
     // Заполняем заголовок
     modalTitle.textContent = service.title;
     
-    // Создаем контент
+    // Создаем контент с расширенной информацией
     modalContent.innerHTML = `
         <div class="space-y-8">
-            <!-- Описание -->
-            <div>
-                <h4 class="text-xl font-semibold text-white mb-3">Описание услуги</h4>
-                <p class="text-lg leading-relaxed">${service.description}</p>
+            <!-- Заголовок с иконкой -->
+            <div class="text-center pb-6 border-b border-white/10">
+                <div class="text-6xl mb-4">${service.icon}</div>
+                <h4 class="text-2xl font-semibold text-white mb-2">${service.subtitle}</h4>
+                <p class="text-lg leading-relaxed text-white/80">${service.description}</p>
+            </div>
+            
+            <!-- Преимущества -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${service.benefits.map(benefit => `
+                    <div class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-xl p-4 border border-cyan-500/20">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-cyan-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-white font-medium">${benefit}</span>
+                        </div>
+                    </div>
+                `).join('')}
             </div>
             
             <!-- Возможности -->
             <div>
-                <h4 class="text-xl font-semibold text-white mb-3">Что мы предлагаем</h4>
-                <ul class="space-y-2">
+                <h4 class="text-xl font-semibold text-white mb-4 flex items-center">
+                    <svg class="w-6 h-6 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Что мы предлагаем
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     ${service.features.map(feature => `
-                        <li class="flex items-start">
+                        <div class="flex items-start bg-white/5 rounded-lg p-3 border border-white/10">
                             <svg class="w-5 h-5 text-cyan-400 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
-                            <span>${feature}</span>
-                        </li>
+                            <span class="text-white/90">${feature}</span>
+                        </div>
                     `).join('')}
-                </ul>
+                </div>
             </div>
             
             <!-- Технологии -->
             <div>
-                <h4 class="text-xl font-semibold text-white mb-3">Используемые технологии</h4>
-                <div class="flex flex-wrap gap-2">
+                <h4 class="text-xl font-semibold text-white mb-4 flex items-center">
+                    <svg class="w-6 h-6 text-purple-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                    Используемые технологии
+                </h4>
+                <div class="flex flex-wrap gap-3">
                     ${service.technologies.map(tech => `
-                        <span class="px-3 py-1 bg-white/10 rounded-full text-sm border border-white/20">${tech}</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full text-sm border border-purple-500/30 text-white font-medium hover:from-purple-500/30 hover:to-pink-500/30 transition-all duration-300">
+                            ${tech}
+                        </span>
                     `).join('')}
                 </div>
             </div>
             
             <!-- Примеры работ -->
             <div>
-                <h4 class="text-xl font-semibold text-white mb-3">Примеры работ</h4>
-                <ul class="space-y-2">
+                <h4 class="text-xl font-semibold text-white mb-4 flex items-center">
+                    <svg class="w-6 h-6 text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    Примеры работ
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     ${service.examples.map(example => `
-                        <li class="flex items-start">
-                            <svg class="w-5 h-5 text-purple-400 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                            </svg>
-                            <span>${example}</span>
-                        </li>
+                        <div class="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 rounded-lg p-3 border border-yellow-500/20">
+                            <span class="text-white/90">${example}</span>
+                        </div>
                     `).join('')}
-                </ul>
+                </div>
             </div>
             
             <!-- Цены и сроки -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
-                    <h5 class="text-lg font-semibold text-white mb-2">Стоимость</h5>
-                    <p class="text-cyan-400 font-medium">${service.pricing}</p>
+                <div class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-2xl p-6 border border-cyan-500/20">
+                    <h5 class="text-lg font-semibold text-white mb-2 flex items-center">
+                        <svg class="w-5 h-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                        Стоимость
+                    </h5>
+                    <p class="text-cyan-400 font-medium text-lg">${service.pricing}</p>
                 </div>
-                <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
-                    <h5 class="text-lg font-semibold text-white mb-2">Сроки выполнения</h5>
-                    <p class="text-purple-400 font-medium">${service.timeline}</p>
+                <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl p-6 border border-purple-500/20">
+                    <h5 class="text-lg font-semibold text-white mb-2 flex items-center">
+                        <svg class="w-5 h-5 text-purple-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Сроки выполнения
+                    </h5>
+                    <p class="text-purple-400 font-medium text-lg">${service.timeline}</p>
                 </div>
             </div>
             
             <!-- Призыв к действию -->
-            <div class="text-center bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-2xl p-6 border border-cyan-500/20">
-                <h4 class="text-xl font-semibold text-white mb-3">Готовы начать проект?</h4>
-                <p class="text-white/80 mb-4">Свяжитесь с нами для обсуждения деталей и получения точной оценки</p>
+            <div class="text-center bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 rounded-2xl p-8 border border-cyan-500/20">
+                <h4 class="text-2xl font-bold text-white mb-3">🚀 Готовы начать проект?</h4>
+                <p class="text-white/80 mb-6 text-lg">Свяжитесь с нами для обсуждения деталей и получения точной оценки. Мы поможем воплотить ваши идеи в реальность!</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#order" onclick="closeServiceModal()" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold rounded-xl hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
-                        Заказать услугу
+                    <a href="#order" onclick="closeServiceModal()" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold rounded-xl hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-cyan-500/25">
+                        ✨ Заказать услугу
                     </a>
-                    <a href="https://t.me/sign3dru" target="_blank" class="px-6 py-3 border border-white/20 text-white font-medium rounded-xl hover:bg-white/10 transition-all duration-300">
-                        Написать в Telegram
+                    <a href="https://t.me/sign3dru" target="_blank" class="px-8 py-4 border-2 border-white/20 text-white font-medium rounded-xl hover:bg-white/10 hover:border-white/30 transition-all duration-300 backdrop-blur-sm">
+                        💬 Написать в Telegram
                     </a>
                 </div>
             </div>
