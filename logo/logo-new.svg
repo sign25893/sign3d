@@ -1,0 +1,68 @@
+<svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Основной градиент для логотипа -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Градиент для акцентов -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Тень для текста -->
+    <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- Свечение для элементов -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Фоновая подложка с градиентом -->
+  <rect x="10" y="15" width="180" height="50" rx="25" fill="url(#mainGradient)" opacity="0.1"/>
+  
+  <!-- Основной текст SIGN -->
+  <text x="25" y="45" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" 
+        font-size="32" font-weight="800" fill="url(#mainGradient)" 
+        letter-spacing="2px" filter="url(#textShadow)">
+    SIGN
+  </text>
+  
+  <!-- Текст 3D с акцентным градиентом -->
+  <text x="125" y="45" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" 
+        font-size="32" font-weight="800" fill="url(#accentGradient)" 
+        letter-spacing="2px" filter="url(#textShadow)">
+    3D
+  </text>
+  
+  <!-- Декоративные 3D элементы -->
+  <g filter="url(#glow)">
+    <!-- Кубик 1 -->
+    <rect x="155" y="25" width="8" height="8" fill="url(#mainGradient)" rx="1"/>
+    <rect x="157" y="23" width="8" height="8" fill="url(#accentGradient)" rx="1" opacity="0.8"/>
+    <rect x="159" y="21" width="8" height="8" fill="url(#mainGradient)" rx="1" opacity="0.6"/>
+    
+    <!-- Кубик 2 -->
+    <rect x="170" y="30" width="6" height="6" fill="url(#accentGradient)" rx="1"/>
+    <rect x="171" y="28" width="6" height="6" fill="url(#mainGradient)" rx="1" opacity="0.8"/>
+    <rect x="172" y="26" width="6" height="6" fill="url(#accentGradient)" rx="1" opacity="0.6"/>
+  </g>
+  
+  <!-- Линия подчеркивания -->
+  <line x1="25" y1="55" x2="175" y2="55" stroke="url(#mainGradient)" stroke-width="3" 
+        stroke-linecap="round" opacity="0.7"/>
+  
+  <!-- Точки акцента -->
+  <circle cx="30" cy="20" r="3" fill="url(#accentGradient)" opacity="0.8"/>
+  <circle cx="170" cy="20" r="3" fill="url(#mainGradient)" opacity="0.8"/>
+</svg>
