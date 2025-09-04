@@ -245,3 +245,90 @@
     animation: hero-fade-in 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     opacity: 0;
 }
+
+/* Анимации для модальных окон услуг */
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modal-fade-out {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+}
+
+.animate-modal-fade-in {
+    animation: modal-fade-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-modal-fade-out {
+    animation: modal-fade-out 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Стили для интерактивных карточек услуг */
+.service-card {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.service-card:active {
+    transform: translateY(-4px) scale(1.01);
+}
+
+.service-arrow {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-card:hover .service-arrow {
+    transform: translateY(2px);
+}
+
+/* Стили для модального окна */
+#serviceModal {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+#serviceModal > div {
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Анимация для элементов внутри модального окна */
+#modalContent > div {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: modal-content-fade-in 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+#modalContent > div:nth-child(1) { animation-delay: 0.1s; }
+#modalContent > div:nth-child(2) { animation-delay: 0.2s; }
+#modalContent > div:nth-child(3) { animation-delay: 0.3s; }
+#modalContent > div:nth-child(4) { animation-delay: 0.4s; }
+#modalContent > div:nth-child(5) { animation-delay: 0.5s; }
+#modalContent > div:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes modal-content-fade-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

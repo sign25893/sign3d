@@ -1,452 +1,353 @@
-// Показать страницу после загрузки
-document.addEventListener('DOMContentLoaded', () => {
+// Основной JavaScript файл для SIGN3D
+
+// Данные об услугах
+const servicesData = {
+    modeling: {
+        title: "3D Моделирование",
+        description: "Создаем точные модели для игр, промышленности и искусства с использованием передовых технологий",
+        features: [
+            "Профессиональное моделирование в Blender, Maya, 3ds Max",
+            "Создание персонажей, окружения и технических моделей",
+            "Оптимизация для игр и рендеринга",
+            "Текстурирование и UV-развертка",
+            "Анимация и риггинг персонажей",
+            "Экспорт в различные форматы (FBX, OBJ, STL)"
+        ],
+        technologies: ["Blender", "Maya", "3ds Max", "ZBrush", "Substance Painter"],
+        pricing: "От 5000₽ за простую модель",
+        timeline: "1-7 дней в зависимости от сложности",
+        examples: [
+            "Игровые персонажи и NPC",
+            "Промышленные прототипы",
+            "Архитектурные визуализации",
+            "Медицинские модели",
+            "Художественные скульптуры"
+        ]
+    },
+    printing: {
+        title: "3D Печать",
+        description: "Высококачественная печать с использованием современных материалов и технологий",
+        features: [
+            "FDM печать на профессиональных принтерах",
+            "SLA печать для высокоточной детализации",
+            "Широкий выбор материалов (PLA, ABS, PETG, TPU)",
+            "Постобработка и финишинг",
+            "Контроль качества на каждом этапе",
+            "Упаковка и доставка"
+        ],
+        technologies: ["FDM", "SLA", "PLA", "ABS", "PETG", "TPU", "Resin"],
+        pricing: "От 100₽ за грамм материала + работа",
+        timeline: "1-3 дня в зависимости от размера",
+        examples: [
+            "Прототипы и макеты",
+            "Детали для механизмов",
+            "Архитектурные модели",
+            "Художественные изделия",
+            "Функциональные прототипы"
+        ]
+    },
+    consulting: {
+        title: "Консультации",
+        description: "Поможем выбрать лучшие решения для ваших 3D-проектов и оптимизируем процесс",
+        features: [
+            "Анализ требований и техническое задание",
+            "Выбор оптимальных технологий и материалов",
+            "Планирование проекта и временные рамки",
+            "Оптимизация дизайна для производства",
+            "Консультации по постобработке",
+            "Поддержка на всех этапах проекта"
+        ],
+        technologies: ["3D моделирование", "3D печать", "Материаловедение", "Проектирование"],
+        pricing: "От 2000₽ за час консультации",
+        timeline: "Гибкий график",
+        examples: [
+            "Техническое консультирование",
+            "Выбор материалов",
+            "Оптимизация дизайна",
+            "Планирование производства",
+            "Обучение технологиям"
+        ]
+    }
+};
+
+// Функция открытия модального окна с деталями услуги
+function toggleServiceDetails(serviceType) {
+    const modal = document.getElementById('serviceModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    
+    const service = servicesData[serviceType];
+    if (!service) return;
+    
+    // Заполняем заголовок
+    modalTitle.textContent = service.title;
+    
+    // Создаем контент
+    modalContent.innerHTML = `
+        <div class="space-y-8">
+            <!-- Описание -->
+            <div>
+                <h4 class="text-xl font-semibold text-white mb-3">Описание услуги</h4>
+                <p class="text-lg leading-relaxed">${service.description}</p>
+            </div>
+            
+            <!-- Возможности -->
+            <div>
+                <h4 class="text-xl font-semibold text-white mb-3">Что мы предлагаем</h4>
+                <ul class="space-y-2">
+                    ${service.features.map(feature => `
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-cyan-400 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>${feature}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            </div>
+            
+            <!-- Технологии -->
+            <div>
+                <h4 class="text-xl font-semibold text-white mb-3">Используемые технологии</h4>
+                <div class="flex flex-wrap gap-2">
+                    ${service.technologies.map(tech => `
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-sm border border-white/20">${tech}</span>
+                    `).join('')}
+                </div>
+            </div>
+            
+            <!-- Примеры работ -->
+            <div>
+                <h4 class="text-xl font-semibold text-white mb-3">Примеры работ</h4>
+                <ul class="space-y-2">
+                    ${service.examples.map(example => `
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-purple-400 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            <span>${example}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            </div>
+            
+            <!-- Цены и сроки -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                    <h5 class="text-lg font-semibold text-white mb-2">Стоимость</h5>
+                    <p class="text-cyan-400 font-medium">${service.pricing}</p>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                    <h5 class="text-lg font-semibold text-white mb-2">Сроки выполнения</h5>
+                    <p class="text-purple-400 font-medium">${service.timeline}</p>
+                </div>
+            </div>
+            
+            <!-- Призыв к действию -->
+            <div class="text-center bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-2xl p-6 border border-cyan-500/20">
+                <h4 class="text-xl font-semibold text-white mb-3">Готовы начать проект?</h4>
+                <p class="text-white/80 mb-4">Свяжитесь с нами для обсуждения деталей и получения точной оценки</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#order" onclick="closeServiceModal()" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold rounded-xl hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
+                        Заказать услугу
+                    </a>
+                    <a href="https://t.me/sign3dru" target="_blank" class="px-6 py-3 border border-white/20 text-white font-medium rounded-xl hover:bg-white/10 transition-all duration-300">
+                        Написать в Telegram
+                    </a>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Показываем модальное окно с анимацией
+    modal.classList.remove('hidden');
+    modal.classList.add('animate-modal-fade-in');
+    
+    // Блокируем скролл
+    document.body.style.overflow = 'hidden';
+}
+
+// Функция закрытия модального окна
+function closeServiceModal() {
+    const modal = document.getElementById('serviceModal');
+    
+    // Скрываем модальное окно
+    modal.classList.add('animate-modal-fade-out');
+    
     setTimeout(() => {
-        document.getElementById('preloader').style.display = 'none';
-        document.getElementById('body').classList.remove('hidden');
+        modal.classList.remove('animate-modal-fade-in', 'animate-modal-fade-out');
+        modal.classList.add('hidden');
         
-        // Запускаем анимации появления
-        gsap.fromTo('body', 
-            { opacity: 0, scale: 0.95 },
-            { opacity: 1, scale: 1, duration: 1, ease: "power2.out" }
-        );
-    }, 1500);
-});
+        // Восстанавливаем скролл
+        document.body.style.overflow = 'auto';
+    }, 300);
+}
 
-// Инициализация GSAP
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-
-// Анимации для hero секции
-gsap.timeline()
-    .from('#hero h1', { 
-        opacity: 0, 
-        y: 100, 
-        scale: 0.8, 
-        duration: 1.5, 
-        ease: "power3.out" 
-    })
-    .from('#hero p', { 
-        opacity: 0, 
-        y: 50, 
-        duration: 1, 
-        ease: "power2.out" 
-    }, "-=0.5")
-    .from('#hero .flex', { 
-        opacity: 0, 
-        y: 30, 
-        duration: 0.8, 
-        ease: "power2.out" 
-    }, "-=0.3");
-
-// Анимации для геометрических фигур
-gsap.to('.animate-float', {
-    y: -20,
-    rotation: 180,
-    duration: 6,
-    ease: "power2.inOut",
-    yoyo: true,
-    repeat: -1
-});
-
-gsap.to('.animate-float-delayed', {
-    y: -15,
-    rotation: -180,
-    duration: 8,
-    ease: "power2.inOut",
-    yoyo: true,
-    repeat: -1,
-    delay: 2
-});
-
-gsap.to('.animate-float-slow', {
-    y: -10,
-    rotation: 90,
-    duration: 10,
-    ease: "power2.inOut",
-    yoyo: true,
-    repeat: -1,
-    delay: 4
-});
-
-// Анимации для секций при скролле
-gsap.utils.toArray('section').forEach(section => {
-    gsap.fromTo(section, 
-        { 
-            opacity: 0, 
-            y: 60,
-            scale: 0.95
-        },
-        {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 1.2,
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: section,
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse"
-            }
-        }
-    );
-});
-
-// Анимации для карточек услуг
-gsap.utils.toArray('.service-card').forEach((card, index) => {
-    gsap.fromTo(card,
-        { 
-            opacity: 0, 
-            y: 50,
-            rotationY: -15
-        },
-        {
-            opacity: 1,
-            y: 0,
-            rotationY: 0,
-            duration: 1,
-            ease: "power2.out",
-            delay: index * 0.2,
-            scrollTrigger: {
-                trigger: card,
-                start: "top 85%",
-                toggleActions: "play none none reverse"
-            }
-        }
-    );
-});
-
-// Анимации для портфолио
-gsap.utils.toArray('.portfolio-item').forEach((item, index) => {
-    gsap.fromTo(item,
-        { 
-            opacity: 0, 
-            y: 40,
-            scale: 0.9
-        },
-        {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            ease: "back.out(1.7)",
-            delay: index * 0.15,
-            scrollTrigger: {
-                trigger: item,
-                start: "top 85%",
-                toggleActions: "play none none reverse"
-            }
-        }
-    );
-});
-
-// Параллакс эффект для фоновых элементов
-gsap.to('.fixed.inset-0.overflow-hidden.pointer-events-none > div', {
-    yPercent: -50,
-    ease: "none",
-    scrollTrigger: {
-        trigger: "body",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
+// Закрытие модального окна по клику вне его
+document.addEventListener('click', function(event) {
+    const modal = document.getElementById('serviceModal');
+    if (event.target === modal) {
+        closeServiceModal();
     }
 });
 
-// Анимации для текста с градиентом
-gsap.to('.bg-gradient-to-r', {
-    backgroundPosition: "200% 50%",
-    duration: 3,
-    ease: "power2.inOut",
-    yoyo: true,
-    repeat: -1
+// Закрытие модального окна по Escape
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeServiceModal();
+    }
 });
 
-// Инициализация слайдера для отзывов
-$(document).ready(function(){
-    $('.testimonial-slider').slick({
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        autoplay: true,
-        autoplaySpeed: 4000,
-        arrows: true,
-        dots: true,
-        pauseOnHover: true,
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1
+// Анимация появления страницы
+document.addEventListener('DOMContentLoaded', function() {
+    // Показываем body после загрузки
+    const body = document.getElementById('body');
+    if (body) {
+        body.classList.remove('hidden');
+    }
+    
+    // Скрываем прелоадер
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        setTimeout(() => {
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        }, 1000);
+    }
+    
+    // Инициализация слайдера отзывов
+    if (typeof $ !== 'undefined' && $.fn.slick) {
+        $('.testimonial-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 500,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 5000,
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        arrows: false
+                    }
                 }
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    arrows: false,
-                    dots: true
-                }
+            ]
+        });
+    }
+    
+    // Плавная прокрутка для якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
             }
-        ]
+        });
     });
-});
-
-// Обработка мобильного меню и формы
-document.addEventListener('DOMContentLoaded', () => {
+    
     // Мобильное меню
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
-    const body = document.body;
-
-    menuToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-        
-        // Анимация появления/скрытия
-        if (!mobileMenu.classList.contains('hidden')) {
-            gsap.fromTo(mobileMenu, 
-                { opacity: 0, y: -20 },
-                { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }
-            );
-        }
-        
-        // Блокировка скролла
-        body.style.overflow = mobileMenu.classList.contains('hidden') ? 'auto' : 'hidden';
-    });
-
-    // Закрытие меню при клике на ссылку
-    document.querySelectorAll('#mobile-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            body.style.overflow = 'auto';
+    
+    if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
         });
-    });
-
-    // Обработка формы
-    const form = document.getElementById('orderForm');
-    const formMessage = document.getElementById('formMessage');
-
-    form.addEventListener('submit', (e) => {
-        // Проверяем валидность перед отправкой
-        const name = form.querySelector('#name').value.trim();
-        const email = form.querySelector('#email').value.trim();
-        const type = form.querySelector('#type').value;
-        const description = form.querySelector('#description').value.trim();
-        const file = form.querySelector('#file').files[0];
-
-        // Сбрасываем ошибки
-        form.querySelectorAll('.error').forEach(error => {
-            error.classList.add('hidden');
-            error.textContent = '';
-        });
-
-        // Валидация
-        let hasError = false;
-
-        if (!name) {
-            showError('#name', 'Имя обязательно');
-            hasError = true;
-        }
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            showError('#email', 'Введите корректный email');
-            hasError = true;
-        }
-        if (!type) {
-            showError('#type', 'Выберите тип услуги');
-            hasError = true;
-        }
-        if (!description) {
-            showError('#description', 'Опишите ваш заказ');
-            hasError = true;
-        }
-        if (file) {
-            showFormMessage('Файлы не поддерживаются в бесплатной версии Formspree. Отправьте файл через Telegram (@sign3dru) или email (molmloa20@gmail.com).', 'warning');
-            hasError = true;
-        }
-
-        if (hasError) {
+    }
+    
+    // Валидация формы
+    const orderForm = document.getElementById('orderForm');
+    if (orderForm) {
+        orderForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            return;
-        }
-
-        // Показываем статус отправки
-        showFormMessage('Отправка заказа...', 'info');
-
-        // Обработка успешной отправки
-        form.addEventListener('formdata', () => {
-            showFormMessage('Заказ успешно отправлен! Мы свяжемся с вами по email.', 'success');
-            form.reset();
             
-            // Анимация успешной отправки
-            gsap.to(form, {
-                scale: 1.02,
-                duration: 0.2,
-                yoyo: true,
-                repeat: 1
-            });
-        }, { once: true });
-    });
-
-    // Функция показа ошибок
-    function showError(selector, message) {
-        const errorElement = form.querySelector(selector).nextElementSibling;
-        errorElement.textContent = message;
-        errorElement.classList.remove('hidden');
-        
-        // Анимация ошибки
-        gsap.to(form.querySelector(selector), {
-            x: [-5, 5, -5, 5, 0],
-            duration: 0.5,
-            ease: "power2.out"
+            // Простая валидация
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const type = document.getElementById('type').value;
+            const description = document.getElementById('description').value.trim();
+            
+            if (!name || !email || !type || !description) {
+                alert('Пожалуйста, заполните все обязательные поля');
+                return;
+            }
+            
+            // Показываем сообщение об успехе
+            const formMessage = document.getElementById('formMessage');
+            if (formMessage) {
+                formMessage.textContent = 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+                formMessage.classList.remove('hidden');
+                
+                // Скрываем сообщение через 5 секунд
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }
+            
+            // Очищаем форму
+            orderForm.reset();
         });
     }
-
-    // Функция показа сообщений формы
-    function showFormMessage(message, type) {
-        formMessage.textContent = message;
-        formMessage.className = `bg-gradient-to-r ${type === 'success' ? 'from-green-500/20 to-cyan-500/20 text-green-400 border-green-500/30' : 
-                                                      type === 'warning' ? 'from-yellow-500/20 to-orange-500/20 text-yellow-400 border-yellow-500/30' : 
-                                                      'from-blue-500/20 to-cyan-500/20 text-blue-400 border-blue-500/30'} p-6 rounded-2xl text-center animate-fadeIn border mb-6`;
-        formMessage.classList.remove('hidden');
-        
-        if (type !== 'info') {
-            setTimeout(() => {
-                formMessage.classList.add('hidden');
-            }, 5000);
-        }
-    }
 });
 
-// Плавная прокрутка для навигации
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            gsap.to(window, {
-                duration: 1.5,
-                scrollTo: { y: target, offsetY: 80 },
-                ease: "power2.inOut"
-            });
-        }
-    });
-});
-
-// Анимации для иконок в услугах
-document.querySelectorAll('.service-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        const icon = card.querySelector('.w-16.h-16');
-        gsap.to(icon, {
-            scale: 1.1,
-            rotation: 5,
-            duration: 0.3,
-            ease: "power2.out"
-        });
+// GSAP анимации (если подключена библиотека)
+if (typeof gsap !== 'undefined') {
+    // Анимация появления элементов при скролле
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Анимация для карточек услуг
+    gsap.utils.toArray('.service-card').forEach((card, i) => {
+        gsap.fromTo(card, 
+            { 
+                opacity: 0, 
+                y: 50,
+                scale: 0.9
+            },
+            {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.8,
+                delay: i * 0.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
     });
     
-    card.addEventListener('mouseleave', () => {
-        const icon = card.querySelector('.w-16.h-16');
-        gsap.to(icon, {
-            scale: 1,
-            rotation: 0,
-            duration: 0.3,
-            ease: "power2.out"
-        });
+    // Анимация для портфолио
+    gsap.utils.toArray('.portfolio-item').forEach((item, i) => {
+        gsap.fromTo(item,
+            {
+                opacity: 0,
+                y: 60,
+                rotationY: 15
+            },
+            {
+                opacity: 1,
+                y: 0,
+                rotationY: 0,
+                duration: 1,
+                delay: i * 0.3,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
     });
-});
-
-// Эффект параллакса для hero секции
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.getElementById('hero');
-    const rate = scrolled * -0.5;
-    
-    gsap.to(hero, {
-        y: rate,
-        duration: 0.1,
-        ease: "none"
-    });
-});
-
-// Анимации для появления элементов при скролле
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
-    observer.observe(el);
-});
-
-// Эффект печатающегося текста для заголовка
-function typeWriter(element, text, speed = 100) {
-    let i = 0;
-    element.innerHTML = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    
-    type();
 }
-
-// Запуск эффекта печати после загрузки
-window.addEventListener('load', () => {
-    const heroTitle = document.querySelector('#hero h1');
-    if (heroTitle) {
-        const originalText = heroTitle.textContent;
-        setTimeout(() => {
-            typeWriter(heroTitle, originalText, 150);
-        }, 2000);
-    }
-});
-
-// Анимации для кнопок
-document.querySelectorAll('button, a[href^="#"]').forEach(button => {
-    button.addEventListener('mouseenter', () => {
-        gsap.to(button, {
-            scale: 1.05,
-            duration: 0.2,
-            ease: "power2.out"
-        });
-    });
-    
-    button.addEventListener('mouseleave', () => {
-        gsap.to(button, {
-            scale: 1,
-            duration: 0.2,
-            ease: "power2.out"
-        });
-    });
-});
-
-// Эффект свечения для градиентных элементов
-gsap.to('.bg-gradient-to-r', {
-    boxShadow: "0 0 30px rgba(6, 182, 212, 0.3)",
-    duration: 2,
-    yoyo: true,
-    repeat: -1,
-    ease: "power2.inOut"
-});
-
-// Анимации для фоновых элементов
-gsap.to('.fixed.inset-0.overflow-hidden.pointer-events-none > div', {
-    scale: 1.2,
-    opacity: 0.8,
-    duration: 8,
-    yoyo: true,
-    repeat: -1,
-    ease: "power2.inOut",
-    stagger: 2
-});

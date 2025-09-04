@@ -131,7 +131,8 @@
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="service-card group relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-500 hover:scale-105">
+                <!-- 3D Моделирование -->
+                <div class="service-card group relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-500 hover:scale-105 cursor-pointer" onclick="toggleServiceDetails('modeling')">
                     <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     <div class="relative z-10">
                         <div class="service-icon w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
@@ -141,10 +142,21 @@
                         </div>
                         <h3 class="text-2xl font-bold text-white mb-4">3D Моделирование</h3>
                         <p class="text-white/70 text-lg leading-relaxed">Создаем точные модели для игр, промышленности и искусства с использованием передовых технологий</p>
+                        
+                        <!-- Кнопка раскрытия -->
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="text-cyan-400 text-sm font-medium">Нажмите для подробностей</span>
+                            <div class="service-arrow w-6 h-6 text-cyan-400 transition-transform duration-300">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="service-card group relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-500 hover:scale-105">
+                <!-- 3D Печать -->
+                <div class="service-card group relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-500 hover:scale-105 cursor-pointer" onclick="toggleServiceDetails('printing')">
                     <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     <div class="relative z-10">
                         <div class="service-icon w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
@@ -154,10 +166,21 @@
                         </div>
                         <h3 class="text-2xl font-bold text-white mb-4">3D Печать</h3>
                         <p class="text-white/70 text-lg leading-relaxed">Высококачественная печать с использованием современных материалов и технологий</p>
+                        
+                        <!-- Кнопка раскрытия -->
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="text-purple-400 text-sm font-medium">Нажмите для подробностей</span>
+                            <div class="service-arrow w-6 h-6 text-purple-400 transition-transform duration-300">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="service-card group relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-500 hover:scale-105">
+                <!-- Консультации -->
+                <div class="service-card group relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/10 hover:border-white/20 transition-all duration-500 hover:scale-105 cursor-pointer" onclick="toggleServiceDetails('consulting')">
                     <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                     <div class="relative z-10">
                         <div class="service-icon w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
@@ -167,6 +190,45 @@
                         </div>
                         <h3 class="text-2xl font-bold text-white mb-4">Консультации</h3>
                         <p class="text-white/70 text-lg leading-relaxed">Поможем выбрать лучшие решения для ваших 3D-проектов и оптимизируем процесс</p>
+                        
+                        <!-- Кнопка раскрытия -->
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="text-blue-400 text-sm font-medium">Нажмите для подробностей</span>
+                            <div class="service-arrow w-6 h-6 text-blue-400 transition-transform duration-300">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Детальные модальные окна для услуг -->
+            <div id="serviceModal" class="fixed inset-0 bg-black/80 backdrop-blur-xl z-50 hidden flex items-center justify-center p-6">
+                <div class="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/20 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                    <div class="p-8">
+                        <!-- Заголовок модального окна -->
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 id="modalTitle" class="text-3xl font-bold text-white"></h3>
+                            <button onclick="closeServiceModal()" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors duration-300">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Контент модального окна -->
+                        <div id="modalContent" class="text-white/90 space-y-6">
+                            <!-- Контент будет загружаться динамически -->
+                        </div>
+                        
+                        <!-- Кнопка действия -->
+                        <div class="mt-8 text-center">
+                            <button onclick="closeServiceModal()" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold rounded-2xl hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
+                                Понятно
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
