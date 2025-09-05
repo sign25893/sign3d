@@ -250,7 +250,7 @@
 @keyframes modal-fade-in {
     from {
         opacity: 0;
-        transform: scale(0.8) translateY(-30px);
+        transform: scale(0.9) translateY(-20px);
     }
     to {
         opacity: 1;
@@ -265,16 +265,16 @@
     }
     to {
         opacity: 0;
-        transform: scale(0.8) translateY(-30px);
+        transform: scale(0.9) translateY(-20px);
     }
 }
 
 .animate-modal-fade-in {
-    animation: modal-fade-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation: modal-fade-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .animate-modal-fade-out {
-    animation: modal-fade-out 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation: modal-fade-out 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 /* Улучшенные стили для модального окна */
@@ -287,19 +287,6 @@
     box-shadow: 
         0 25px 50px rgba(0, 0, 0, 0.5),
         0 0 0 1px rgba(255, 255, 255, 0.1);
-    transform: scale(0.8) translateY(-30px);
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-#serviceModal.animate-modal-fade-in > div {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-}
-
-#serviceModal.animate-modal-fade-out > div {
-    transform: scale(0.8) translateY(-30px);
-    opacity: 0;
 }
 
 /* Стили для интерактивных карточек услуг */
@@ -325,17 +312,7 @@
     transform: translateY(2px);
 }
 
-/* Стили для модального окна */
-#serviceModal {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-}
 
-#serviceModal > div {
-    box-shadow: 
-        0 25px 50px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
-}
 
 /* Анимация для элементов внутри модального окна */
 #modalContent > div {
@@ -355,5 +332,100 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* Стили для формы заказа в стиле Apple */
+.form-group {
+    position: relative;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Стили для select с кастомной стрелкой */
+select {
+    background-image: none !important;
+}
+
+/* Стили для option в select */
+select option {
+    background-color: #1f2937 !important;
+    color: white !important;
+    padding: 12px;
+    border: none;
+}
+
+select option:hover {
+    background-color: #374151 !important;
+}
+
+select option:checked {
+    background-color: #3b82f6 !important;
+}
+
+/* Стили для option в select */
+select option {
+    background-color: #1f2937 !important;
+    color: white !important;
+    padding: 12px;
+    border: none;
+}
+
+select option:hover {
+    background-color: #374151 !important;
+}
+
+select option:checked {
+    background-color: #3b82f6 !important;
+}
+
+/* Анимация для сообщений об ошибках */
+.error {
+    animation: error-shake 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes error-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Стили для файлового инпута */
+input[type="file"] {
+    cursor: pointer;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    transform: scale(1.05);
+}
+
+/* Анимация для сообщения об успехе */
+#formMessage {
+    animation: success-fade-in 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes success-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
     }
 }
